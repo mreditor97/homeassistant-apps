@@ -9,3 +9,7 @@ apps:
     repository: mreditor97/app-ddns-godaddy
     target: ddns-godaddy
     image: ghcr.io/mreditor97/app-ddns-godaddy/{arch}
+  gatus:
+    repository: mreditor97/app-gatus
+    target: gatus
+    image: ghcr.io/mreditor97/app-gatus/{arch}
