@@ -70,6 +70,10 @@ If the broker can't be reached, the app keeps retrying rather than stopping.
 
 Certificates for TLS go in the Home Assistant `/ssl` folder, which the app can read. Use port `8883` (or whatever your broker uses for TLS) with `tls.enabled: true`.
 
+With the Mosquitto broker app and `broker` left empty, turning on `tls.enabled` connects to the app's TLS port `8883` instead of the plain port `1883` the Supervisor shares, unless you set `port` yourself. The Mosquitto app only listens for TLS when its `certfile` and `keyfile` are set. Its certificate is checked against the hostname `core-mosquitto`, so set `ca_certs` to the CA that signed it (for example `/ssl/mqtt/ca.crt`) if it isn't from a public CA.
+
+If the certificate was issued for another name, the app log says the certificate is not valid for the hostname. Set `broker` to the name on the certificate and `port` to `8883`. That name must resolve to your Home Assistant from inside the app. The username and password still come from the Supervisor when you leave them empty. Or turn on `insecure` to skip the hostname check, which is only safe for testing.
+
 ### Battery level
 
 By default the battery level is a straight line from the battery voltage minimum (0%) to the maximum (100%). A Li-ion battery's voltage doesn't fall evenly as it discharges, and it sags under load, so the `battery` options improve it:

@@ -1,6 +1,6 @@
 name: Red Reactor Battery Monitor
 description: Red Reactor Battery Monitoring service
-version: 0.1.7
+version: 0.1.8
 slug: redreactor
 url: https://github.com/mreditor97/app-redreactor
 startup: services
@@ -72,4 +72,4 @@ schema:
   logging:
     console: list(DEBUG|INFO|WARNING|ERROR|CRITICAL)
     file: list(DEBUG|INFO|WARNING|ERROR|CRITICAL)
-image: ghcr.io/mreditor97/redreactor/{arch}
+image: ghcr.io/mreditor97/app-redreactor/{arch}
