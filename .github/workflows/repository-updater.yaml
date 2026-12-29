@@ -8,12 +8,23 @@ on:
 
 permissions: {}
 
+concurrency:
+  group: queue
+
 jobs:
-  workflows:
+  publish:
     name: Publish app update
+    runs-on: ubuntu-latest
     permissions:
       contents: read
-    # hassio-addons/workflows v4.0.0
-    uses: hassio-addons/workflows/.github/workflows/repository-updater.yaml@e0c532a7b0fb264b3ff0c718c2c0308a0c8c1390
-    secrets:
-      UPDATER_TOKEN: ${{ secrets.UPDATER_TOKEN }}
+    steps:
+      # As in hassio-addons/workflows v4.0.0, but the app is looked up by its
+      # repository. The name that the app sends is its image name, such as
+      # app-gatus, which isn't its folder here
+      - name: 🚀 Run Repository Updater
+        # hassio-addons/repository-updater v2.0.1
+        uses: hassio-addons/repository-updater@88408cfe4468560e649cb9c227431a696c9298ea
+        with:
+          app: ${{ github.event.client_payload.repository }}
+          repository: ${{ github.repository }}
+          token: ${{ secrets.UPDATER_TOKEN }}

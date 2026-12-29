@@ -1,11 +1,11 @@
 ---
 channel: stable
 apps:
-  app-redreactor:
+  redreactor:
     repository: mreditor97/app-redreactor
     target: redreactor
     image: ghcr.io/mreditor97/app-redreactor/{arch}
-  app-ddns-godaddy:
+  ddns-godaddy:
     repository: mreditor97/app-ddns-godaddy
     target: ddns-godaddy
     image: ghcr.io/mreditor97/app-ddns-godaddy/{arch}
