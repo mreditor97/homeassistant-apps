@@ -1,0 +1,97 @@
+---
+configuration:
+  endpoints:
+    name: Endpoints
+    description: >-
+      Services for Gatus to check. They are added to the endpoints in the
+      Gatus files in the app's config folder
+    fields:
+      name:
+        name: Name
+        description: Name shown on the dashboard
+      type:
+        name: Type
+        description: >-
+          What kind of check to make. Ignored when the address starts with its
+          own, such as https://. Other kinds, such as DNS, go in the Gatus files
+      url:
+        name: Address
+        description: >-
+          What to check, for example example.com or 192.168.1.10. A TCP port
+          needs the port at the end, for example nas.local:445
+      group:
+        name: Group
+        description: Group the endpoint is shown under on the dashboard
+      interval:
+        name: Interval
+        description: How often to check. Every minute if left empty
+      status:
+        name: Expected answer
+        description: >-
+          For websites, the answer that counts as up. 200 OK if left empty. Any
+          other type has to connect
+      response_time:
+        name: Answers within
+        description: Counts as down when the answer takes longer
+      certificate:
+        name: Certificate valid for at least
+        description: >-
+          For https websites and TLS certificates, counts as down when the
+          certificate expires sooner
+      conditions:
+        name: More conditions
+        description: >-
+          Gatus conditions that must be met too, joined with &&, for example
+          [BODY].status == ok. Leave empty if the choices above are enough
+      alert:
+        name: Alert Home Assistant
+        description: >-
+          Fire a gatus_alert event in Home Assistant when the endpoint goes
+          down or comes back, for use in automations
+  homeassistant_alerts:
+    name: Home Assistant alerts and integration
+    description: >-
+      Let endpoints send gatus_alert events to Home Assistant, with no token to
+      set up, and let Home Assistant discover Gatus for its Gatus integration.
+      Turn off to set alerting.homeassistant in your own Gatus files
+  ui:
+    name: Dashboard
+    description: Texts on the Gatus dashboard
+    fields:
+      title:
+        name: Page title
+        description: Title of the browser tab
+      header:
+        name: Header
+        description: Text at the top of the dashboard
+      dashboard_heading:
+        name: Heading
+        description: Heading above the endpoints
+      dashboard_subheading:
+        name: Subheading
+        description: Text under the heading
+  ssl:
+    name: HTTPS
+    description: >-
+      Serve the status page on its own port over HTTPS, with a certificate
+      from the Home Assistant ssl folder
+  certfile:
+    name: Certificate file
+    description: The certificate, in the ssl folder (for example fullchain.pem)
+  keyfile:
+    name: Private key file
+    description: The certificate's private key, in the ssl folder (for example privkey.pem)
+  leave_front_door_open:
+    name: Leave the front door open
+    description: >-
+      Open the status page on its own port without a Home Assistant login. For
+      a public status page, or with Gatus's own login set in your Gatus files
+  log_level:
+    name: Log level
+    description: >-
+      How much Gatus writes to the app log. DEBUG shows the most, FATAL only
+      errors that stop Gatus
+network:
+  80/tcp: >-
+    The status page, behind a Home Assistant login, for opening it outside
+    Home Assistant. Not needed for the sidebar panel

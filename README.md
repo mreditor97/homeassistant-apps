@@ -4,6 +4,14 @@ Apps for Home Assistant. Allowing you to extend the functionality of your Home A
 installed and configured from within the Home Assistant frontend.
 
 ## Available Apps
+### &#10003; [Gatus][app-gatus]
+
+![Latest Version][gatus-version-shield]
+![Supports aarch64 Architecture][gatus-aarch64-shield]
+![Supports amd64 Architecture][gatus-amd64-shield]
+
+Health dashboard and status page for your services
+
 ### &#10003; [Red Reactor Battery Monitor][app-redreactor]
 
 ![Latest Version][redreactor-version-shield]
@@ -29,9 +37,19 @@ You can open an issue here on GitHub. Note, we use a separate
 GitHub repository for each app. Please ensure you are creating the issue
 on the correct GitHub repository matching the app.
 
+- [Open an issue for the app: Gatus][gatus-issue]
 - [Open an issue for the app: Red Reactor Battery Monitor][redreactor-issue]
 
 For a general repository issue or app ideas [open an issue here][issue]
+
+
+[app-gatus]: https://github.com/mreditor97/app-gatus/tree/1.0.0
+[gatus-issue]: https://github.com/mreditor97/app-gatus/issues
+[gatus-version-shield]: https://img.shields.io/badge/version-v1.0.0-blue.svg
+
+[gatus-aarch64-shield]: https://img.shields.io/badge/aarch64-yes-green.svg
+
+[gatus-amd64-shield]: https://img.shields.io/badge/amd64-yes-green.svg
 
 
 [app-redreactor]: https://github.com/mreditor97/app-redreactor/tree/0.1.8

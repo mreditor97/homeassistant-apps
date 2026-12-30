@@ -1,0 +1,58 @@
+name: Gatus
+description: Health dashboard and status page for your services
+version: 1.0.0
+slug: gatus
+url: https://github.com/mreditor97/app-gatus
+startup: services
+arch:
+- aarch64
+- amd64
+init: false
+hassio_api: true
+homeassistant_api: true
+discovery:
+- gatus
+auth_api: true
+ingress: true
+panel_icon: mdi:heart-pulse
+panel_title: Gatus
+map:
+- app_config:rw
+- ssl:ro
+ports:
+  80/tcp: null
+ports_description:
+  80/tcp: Status page (not needed for the sidebar panel)
+options:
+  endpoints: []
+  homeassistant_alerts: true
+  ui: {}
+  ssl: false
+  certfile: fullchain.pem
+  keyfile: privkey.pem
+  log_level: INFO
+schema:
+  endpoints:
+  - name: match(^.*\S.*$)
+    type: list(Website (https)|Website (http)|Ping|TCP port|TLS certificate|SSH)?
+    url: match(^\S+$)
+    group: str?
+    interval: list(10s|15s|30s|1m|2m|5m|10m|15m|30m|1h|6h|12h|24h)?
+    status: list(200 OK|Any success (200-299)|Access denied (401 or 403)|Not found
+      (404)|No server error (below 500)|Any answer)?
+    response_time: list(100ms|250ms|500ms|1s|2s|3s|5s)?
+    certificate: list(3 days|7 days|14 days|21 days|30 days|60 days)?
+    conditions: str?
+    alert: bool?
+  homeassistant_alerts: bool
+  ui:
+    title: str?
+    header: str?
+    dashboard_heading: str?
+    dashboard_subheading: str?
+  ssl: bool
+  certfile: str
+  keyfile: str
+  leave_front_door_open: bool?
+  log_level: list(DEBUG|INFO|WARN|ERROR|FATAL)
+image: ghcr.io/mreditor97/app-gatus/{arch}
